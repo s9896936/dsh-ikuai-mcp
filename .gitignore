@@ -1,0 +1,10 @@
+# 真实凭证，绝不能提交
+credentials.env
+
+# CLI 二进制缓存（体积大，且各平台不同；首次运行自动下载并校验 sha256）
+.cli-cache/
+
+# 系统 / 编辑器杂项
+.DS_Store
+*.log
+node_modules/

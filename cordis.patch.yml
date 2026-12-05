@@ -1,0 +1,30 @@
+# iKuai router connector — official ikuai-cli (v4 REST API / Bearer token)
+# bridged into DSH via @deepseek-ai/dsh-mcp-client over stdio.
+# Tools appear as mcp__ikuai__<name>.
+#
+# INSTALL:
+#   1. Copy this bundle to a permanent directory (e.g. ~/.dsh/plugins/dsh-ikuai-mcp).
+#   2. Replace <PLUGIN_DIR> below with that absolute path (both occurrences).
+#   3. Replace <NODE_BIN> with the Node 22+/24 executable path (or just "node").
+#   4. Create credentials.env from credentials.example.env and fill in your token.
+#   5. Install this directory as a DSH bundle (Plugins > Add plugin, or
+#      `plugin_manager install_bundle`).
+#
+# Credentials live in credentials.env (read by launch.sh on every connection),
+# so they never enter the chat, DSH config, or the process environment.
+
+- insert:
+    - id: mcp-ikuai
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ikuai
+        transport: stdio
+        command: <NODE_BIN>
+        args:
+          - <PLUGIN_DIR>/launch.sh
+        toolCallTimeoutMs: 90000
+        reconnect:
+          enabled: true
+          initialDelayMs: 1000
+          maxDelayMs: 30000
+          maxAttempts: 10

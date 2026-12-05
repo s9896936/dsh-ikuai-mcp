@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "爱快路由器 (API)",
+    "description": "通过爱快 v4 REST API（Bearer 令牌 + 官方 ikuai-cli）管理路由器：系统状态、在线客户端、日志，以及受安全闸保护的写操作。写操作强制 dry-run 两段式确认。",
+    "detail": "docs/DETAIL.md"
+  }
+}

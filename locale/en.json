@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "iKuai router (API)",
+    "description": "Manage an iKuai router via its v4 REST API (Bearer token + official ikuai-cli): system status, online clients, logs, and guarded write operations with mandatory dry-run confirmation.",
+    "detail": "docs/DETAIL.md"
+  }
+}
