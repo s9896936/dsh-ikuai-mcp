@@ -1,14 +1,18 @@
 {
   "name": "@local/dsh-ikuai-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Manage an iKuai (爱快) router via its v4 REST API (Bearer token + official ikuai-cli), bridged into DeepSeek Harness as stdio MCP tools.",
+  "description": "Manage an iKuai (爱快) router via its v4 REST API (Bearer token + official ikuai-cli), bridged into DeepSeek Harness as stdio MCP tools, with an in-app configuration form for the router address and API token.",
   "license": "MIT",
   "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
+    "index.js",
+    "client.js",
     "cordis.patch.yml",
     "ikuai-router.js",
     "launch.sh",
@@ -22,6 +26,14 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
   }
 }
