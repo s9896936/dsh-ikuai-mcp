@@ -5,8 +5,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![iKuai CLI](https://img.shields.io/badge/ikuai--cli-v1.0.18-orange.svg)](https://github.com/ikuaidev/ikuai-cli)
 [![DSH](https://img.shields.io/badge/DSH-0.2.x-purple.svg)](https://github.com/deepseek-ai/deepseek-harness)
+[![Version](https://img.shields.io/badge/version-v1.1.0-green.svg)](CHANGELOG.md)
 
 通过爱快（iKuai）路由器的 **v4 REST API**（Bearer 令牌）管理路由器，由官方 [`ikuai-cli`](https://github.com/ikuaidev/ikuai-cli) v1.0.18 执行，作为 stdio MCP 接入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）。模型可用 7 个 `mcp__ikuai__*` 工具完成日常运维。
+
+> 📋 **更新日志**：完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。最新版本 **v1.1.0（2026-12-06）**：新增界面化配置（插件页填地址/令牌）、凭据模板接入（自动重连 + 诊断打码）、`dsh.client` 浏览器半身。
 
 ## ✨ 特性
 
