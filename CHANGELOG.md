@@ -3,6 +3,16 @@
 本项目的所有重要变更都会记录在此文件。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.0] - 2026-12-06
+
+### 新增
+- **内置官方领域技能**：将官方 `ikuai-cli` 的 17 份 `skills/*.md` 融合进 bundle（`skills/` 目录），覆盖 monitor / network / security / vpn / users / qos / routing / system / log / objects / wireless / advanced / auth / auth-server / batch / version / completion。模型处理复杂运维时可查阅精确命令、参数与最小权限用法。
+- **`package.json` 纳入技能目录**：`files` 增加 `skills`，随 bundle 一起分发。
+
+### 变更
+- **版本号**：1.1.0 → 1.2.0。
+- **文档**：README 更新版本徽章、新增「内置领域技能」章节与技能清单。
+
 ## [1.1.0] - 2026-12-06
 
 ### 新增

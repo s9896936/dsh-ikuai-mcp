@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-ikuai-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Manage an iKuai (爱快) router via its v4 REST API (Bearer token + official ikuai-cli), bridged into DeepSeek Harness as stdio MCP tools, with an in-app configuration form for the router address and API token.",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "credentials.example.env",
     "locale/*.json",
     "docs",
+    "skills",
     "icon.svg",
     "README.md",
     "CHANGELOG.md",

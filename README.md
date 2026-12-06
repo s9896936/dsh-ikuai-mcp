@@ -5,11 +5,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![iKuai CLI](https://img.shields.io/badge/ikuai--cli-v1.0.18-orange.svg)](https://github.com/ikuaidev/ikuai-cli)
 [![DSH](https://img.shields.io/badge/DSH-0.2.x-purple.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![Version](https://img.shields.io/badge/version-v1.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.2.0-green.svg)](CHANGELOG.md)
 
 通过爱快（iKuai）路由器的 **v4 REST API**（Bearer 令牌）管理路由器，由官方 [`ikuai-cli`](https://github.com/ikuaidev/ikuai-cli) v1.0.18 执行，作为 stdio MCP 接入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）。模型可用 7 个 `mcp__ikuai__*` 工具完成日常运维。
 
-> 📋 **更新日志**：完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。最新版本 **v1.1.0（2026-12-06）**：新增界面化配置（插件页填地址/令牌）、凭据模板接入（自动重连 + 诊断打码）、`dsh.client` 浏览器半身。
+> 📋 **更新日志**：完整变更记录见 [CHANGELOG.md](CHANGELOG.md)。最新版本 **v1.2.0（2026-12-06）**：内置官方 `ikuai-cli` 的 17 份领域技能文档（`skills/`），覆盖监控、网络、安全、VPN、QoS、路由、用户、系统、日志、批处理等场景，让模型按需查阅精确的命令用法。上一版 v1.1.0 新增界面化配置（插件页填地址/令牌）、凭据模板接入（自动重连 + 诊断打码）、`dsh.client` 浏览器半身。
 
 ## ✨ 特性
 
@@ -20,6 +20,7 @@
 - **界面化配置**：在 DSH「插件 → 爱快路由器 (API) → 配置」里填写路由器地址和 API 令牌，保存即自动重连，无需手改文件。
 - **令牌不落地到聊天**：地址和令牌存 DSH 本机凭据库（`~/.dsh/.credentials.yaml`，仅当前用户可读），不进对话、不进 profile 配置；表单只显示"已配置/未配置"状态。旧的 `credentials.env` 仍可作为回退。
 - **离线可用**：ikuai-cli 二进制预置缓存 + sha256 校验，首次之后无需联网。
+- **内置领域技能（v1.2.0）**：随 bundle 附带官方 `ikuai-cli` 的 17 份 `skills/*.md`，模型处理复杂运维（防火墙、VPN、限速、批处理等）时可查阅精确命令与最小权限用法。
 
 ## 🛠 工具
 
@@ -32,6 +33,30 @@
 | `mcp__ikuai__ikuai_run` | 唯一写入口，内置 dry-run 两段式确认 |
 | `mcp__ikuai__ikuai_setup` | 凭证弹窗（无头 DSH 下应 Block） |
 | `mcp__ikuai__ikuai_connector_info` | 诊断信息 |
+
+## 📚 内置领域技能
+
+v1.2.0 起，bundle 在 [`skills/`](skills/) 目录内置官方 `ikuai-cli` 的 17 份领域技能文档，供模型按需查阅命令细节：
+
+| 领域 | 文件 | 覆盖范围 |
+|---|---|---|
+| 监控 | `monitor.md` | CPU / 内存 / 磁盘 / 温度 / 在线客户端 / 接口流量 / 无线统计 |
+| 网络 | `network.md` | DNS / DHCP / VLAN / NAT·DNAT / WAN / LAN / PPPoE / DMZ |
+| 安全 | `security.md` | ACL / MAC 过滤 / L7 应用 / URL 过滤 / 域名黑名单 / 终端管理 |
+| VPN | `vpn.md` | PPTP / L2TP / OpenVPN / IKEv2 / IPSec / WireGuard，客户端与隧道 |
+| 用户 | `users.md` | 认证账号 CRUD / 在线会话 / 踢下线 / 认证套餐 |
+| QoS | `qos.md` | 基于 IP / MAC 的带宽限制规则 |
+| 路由 | `routing.md` | 静态路由 / 分流（域名、五元组、L7、负载均衡） |
+| 系统 | `system.md` | 主机名 / NTP / 重启计划 / 远程访问 / VRRP / ALG / 备份升级 |
+| 日志 | `log.md` | system / arp / auth / dhcp / pppoe / web / ddns 等 10 类日志 |
+| 对象 | `objects.md` | IP / IPv6 / MAC / 端口 / 协议 / 域名 / 时间对象组 |
+| 无线 | `wireless.md` | 黑白名单 / VLAN 规则 / AC 管理 |
+| 高级 | `advanced.md` | FTP / HTTP / Samba / SNMPD |
+| 认证 / 认证服务 | `auth.md` / `auth-server.md` | URL / 令牌 / 状态 / Web 门户认证配置 |
+| 批处理 | `batch.md` | 初始化、批量 DHCP 绑定、配置导出、多步工作流 |
+| 版本 / 补全 | `version.md` / `completion.md` | 构建元信息 / bash·zsh·fish·PowerShell 补全 |
+
+> 这些文档与 `ikuai_run` 的安全闸（资源白名单 + 危险命令黑名单 + dry-run 两段式）配合使用：模型先查技能了解命令，再经安全闸执行。
 
 ## 💬 用法示例
 
