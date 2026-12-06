@@ -51,25 +51,51 @@
 - **写操作两段式**：写动词（create/set/delete/enable/reboot…）第一次调用只返回 `dry_run: true` 预览，必须第二次带 `confirm: true` 才真正执行。
 - **令牌隔离**：令牌存 DSH 凭据库（`~/.dsh/.credentials.yaml`，0600 仅当前用户可读），通过 `${credential:IKUAI_TOKEN}` 模板在连接时注入进程环境，诊断信息自动打码；不进入聊天或 profile 配置。`credentials.env`（已 `.gitignore`）作为无凭据库时的回退。
 
-## 📦 安装
+## 📦 安装（从 GitHub）
 
-1. 在爱快后台 **系统设置 → 开放 API** 生成令牌（按最小权限原则）。令牌只显示一次，请妥善保存。
+> 本仓库是一个 DSH bundle。由于 `cordis.patch.yml` 里含本机路径占位符，需要**先克隆到本地永久目录、改好占位符，再作为本地 bundle 安装**；不要直接用 `github:` spec 安装（那样无法改占位符，且升级会覆盖改动）。
 
-2. 把本仓库放到一个永久目录，例如 `~/.dsh/plugins/dsh-ikuai-mcp`。
+### 1. 克隆仓库到本地永久目录
 
-3. 编辑 `cordis.patch.yml`，把两个占位符替换为实际值：
-   - `<NODE_BIN>`：Node 22+/24 可执行文件路径（或直接写 `node`）
-   - `<PLUGIN_DIR>`：本目录的绝对路径（出现 2 次）
+```bash
+# 选一个不会被清理的目录，例如 ~/.dsh/plugins
+mkdir -p ~/.dsh/plugins
+cd ~/.dsh/plugins
+git clone https://github.com/s9896936/dsh-ikuai-mcp.git
+cd dsh-ikuai-mcp
+```
 
-4. 把这个目录作为 DSH bundle 安装：
-   - 界面：Plugins → Add plugin → 选择本目录
-   - 或通过 Agent 的 `plugin_manager install_bundle`
+后续升级只需 `git pull`（你自己改过的占位符需要注意合并）。
 
-5. 重载后，工具以 `mcp__ikuai__*` 出现在模型中。
+### 2. 修改 `cordis.patch.yml` 的两个占位符
 
-6. 配置地址和令牌（二选一）：
-   - **推荐**：打开「插件 → 爱快路由器 (API) → 配置」，填写路由器地址和 API 令牌，保存后自动重连。两项存 DSH 凭据库。
-   - **回退**：复制 `credentials.example.env` 为 `credentials.env` 并填入 `IKUAI_BASE_URL` / `IKUAI_TOKEN`，下一次重连即生效。模板凭据库的值优先于文件。
+编辑 `cordis.patch.yml`，把：
+- `<NODE_BIN>` → Node 22+/24 可执行文件路径。不确定就填 `node`（需在 PATH 中），或用绝对路径如 `/usr/local/bin/node`。
+- `<PLUGIN_DIR>` → 上一步克隆目录的**绝对路径**（出现 2 次），如 `/home/你/.dsh/plugins/dsh-ikuai-mcp`。
+
+例如：
+```yaml
+command: node
+args:
+  - /home/me/.dsh/plugins/dsh-ikuai-mcp/launch.sh
+```
+
+### 3. 作为本地 bundle 安装到 DSH
+
+安装方式二选一：
+- **界面**：DSH → 插件 → Add plugin → 填上面克隆目录的绝对路径 → 安装后打开开关。
+- **命令行/Agent**：让 Agent 执行 `plugin_manager install_bundle`，`target` 填该目录的绝对路径。
+
+### 4. 生成令牌
+
+在爱快后台 **系统设置 → 开放 API** 生成令牌（按最小权限原则）。令牌只显示一次，请妥善保存。
+
+### 5. 配置地址和令牌（二选一）
+
+- **推荐（界面化）**：打开「插件 → 爱快路由器 (API) → 配置」，填写路由器地址和 API 令牌，保存后自动重连。两项存 DSH 本机凭据库（`~/.dsh/.credentials.yaml`）。
+- **回退（环境变量文件）**：复制 `credentials.example.env` 为 `credentials.env`，填入 `IKUAI_BASE_URL` / `IKUAI_TOKEN`，下一次重连即生效。凭据库的值优先于文件。
+
+重载后，工具以 `mcp__ikuai__*` 出现在模型中。自签名 HTTPS 证书无需额外配置。
 
 ## 🔧 ikuai-cli 二进制
 
