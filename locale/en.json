@@ -1,7 +1,24 @@
 {
   "meta": {
     "title": "iKuai router (API)",
-    "description": "Manage an iKuai router via its v4 REST API (Bearer token + official ikuai-cli): system status, online clients, logs, and guarded write operations with mandatory dry-run confirmation.",
+    "description": "Manage the router via the iKuai v4 REST API (Bearer token + official ikuai-cli): system status, online clients, logs, and guarded write operations with mandatory dry-run confirmation.",
     "detail": "docs/DETAIL.md"
+  },
+  "ikuaiSettings": {
+    "summary": "Custom router address and personal API token",
+    "intro": "Set your iKuai router address and personal API token. The token is kept in the local credential store, never in the profile or chat. The connection rebuilds automatically after saving.",
+    "urlLabel": "Router address",
+    "urlHint": "e.g. https://192.168.1.1",
+    "tokenLabel": "API token",
+    "tokenHint": "Token generated in iKuai admin → System settings → API token",
+    "tokenPlaceholderConfigured": "Saved (leave blank to keep)",
+    "configured": "Configured",
+    "save": "Save",
+    "saved": "Saved, reconnecting…",
+    "saving": "Saving…",
+    "failed": "Save failed",
+    "loadFailed": "Could not read credential status",
+    "emptyUrl": "Enter the router address",
+    "emptyToken": "Enter the API token"
   }
 }

@@ -3,5 +3,22 @@
     "title": "爱快路由器 (API)",
     "description": "通过爱快 v4 REST API（Bearer 令牌 + 官方 ikuai-cli）管理路由器：系统状态、在线客户端、日志，以及受安全闸保护的写操作。写操作强制 dry-run 两段式确认。",
     "detail": "docs/DETAIL.md"
+  },
+  "ikuaiSettings": {
+    "summary": "自定义路由器地址与个人 API 令牌",
+    "intro": "填写你的爱快路由器地址和个人 API 令牌。令牌保存在本机凭据库，不会写入配置或对话。保存后连接会自动重建。",
+    "urlLabel": "路由器地址",
+    "urlHint": "例如 https://192.168.1.1",
+    "tokenLabel": "API 令牌",
+    "tokenHint": "爱快后台「系统设置 → API 令牌」生成的令牌",
+    "tokenPlaceholderConfigured": "已保存（留空则不修改）",
+    "configured": "已配置",
+    "save": "保存",
+    "saved": "已保存，正在重连…",
+    "saving": "保存中…",
+    "failed": "保存失败",
+    "loadFailed": "读取凭据状态失败",
+    "emptyUrl": "请填写路由器地址",
+    "emptyToken": "请填写 API 令牌"
   }
 }
