@@ -6,14 +6,22 @@
 #   1. Copy this bundle to a permanent directory (e.g. ~/.dsh/plugins/dsh-ikuai-mcp).
 #   2. Replace <PLUGIN_DIR> below with that absolute path (both occurrences).
 #   3. Replace <NODE_BIN> with the Node 22+/24 executable path (or just "node").
-#   4. Create credentials.env from credentials.example.env and fill in your token.
-#   5. Install this directory as a DSH bundle (Plugins > Add plugin, or
+#   4. Install this directory as a DSH bundle (Plugins > Add plugin, or
 #      `plugin_manager install_bundle`).
+#   5. Open Plugins > iKuai router (API) > Configure and fill in the router
+#      address and API token. Both are stored in the DSH credential store
+#      (never in this patch or the chat) and the connection rebuilds on save.
 #
-# Credentials live in credentials.env (read by launch.sh on every connection),
-# so they never enter the chat, DSH config, or the process environment.
+# This bundle has two rows:
+#   - ikuai-config: Host half that owns the browser configuration page.
+#   - mcp-ikuai: stdio MCP bridge reading address/token from the credential
+#     store via ${credential:...} templates, reconnecting on change.
+#   A legacy credentials.env (from credentials.example.env) is still accepted
+#   as a fallback when the template values are absent.
 
 - insert:
+    - id: ikuai-config
+      name: '@local/dsh-ikuai-mcp'
     - id: mcp-ikuai
       name: '@deepseek-ai/dsh-mcp-client'
       config:
@@ -22,6 +30,10 @@
         command: <NODE_BIN>
         args:
           - <PLUGIN_DIR>/launch.sh
+        expandTemplates: true
+        env:
+          IKUAI_BASE_URL: '${credential:IKUAI_BASE_URL}'
+          IKUAI_TOKEN: '${credential:IKUAI_TOKEN}'
         toolCallTimeoutMs: 90000
         reconnect:
           enabled: true
